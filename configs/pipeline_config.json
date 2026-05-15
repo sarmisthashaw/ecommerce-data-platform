@@ -11,16 +11,16 @@
     "gold": "ecommerce_gold"
   },
 
-  "catalog": "main",
-  "schema": "default",
+  "catalog": "ecomm_data_hub",
+  "schema": "ecommerce",
   "volume": "ecommerce_raw",
 
   "storage_paths": {
-    "raw_data": "/Volumes/main/default/ecommerce_raw/",
-    "bronze": "/Volumes/main/default/ecommerce_raw/bronze/",
-    "silver": "/Volumes/main/default/ecommerce_raw/silver/",
-    "gold": "/Volumes/main/default/ecommerce_raw/gold/",
-    "checkpoints": "/Volumes/main/default/ecommerce_raw/checkpoints/"
+    "raw_data": "/Volumes/ecomm_data_hub/ecommerce/ecommerce_raw/",
+    "bronze": "/Volumes/ecomm_data_hub/ecommerce/ecommerce_raw/bronze/",
+    "silver": "/Volumes/ecomm_data_hub/ecommerce/ecommerce_raw/silver/",
+    "gold": "/Volumes/ecomm_data_hub/ecommerce/ecommerce_raw/gold/",
+    "checkpoints": "/Volumes/ecomm_data_hub/ecommerce/ecommerce_raw/checkpoints/"
   },
 
   "data_sources": {

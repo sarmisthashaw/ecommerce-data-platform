@@ -18,11 +18,9 @@ ENV/
 .databricks/
 *.egg-info/
 
-# Data files (too large for git)
-data/raw/*.csv
-data/raw/*.parquet
-data/raw/*.json
-!data/sample/
+# Data files (not stored locally - lives in Databricks Volumes)
+*.csv
+*.parquet
 
 # OS files
 .DS_Store

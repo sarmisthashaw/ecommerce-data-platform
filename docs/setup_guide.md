@@ -1,4 +1,4 @@
-# 📖 Setup Guide - Databricks Free Edition
+# ðŸ“– Setup Guide - Databricks Free Edition
 
 ## Complete Step-by-Step Instructions
 
@@ -17,11 +17,11 @@
 6. Set your password
 7. Login to your Databricks workspace
 
-> ⚠️ **Important**: Free Edition is FREE forever but has limitations:
+> âš ï¸ **Important**: Free Edition is FREE forever but has limitations:
 > - Single-node cluster (no distributed computing)
 > - Cluster auto-terminates after 2 hours idle
-> - No DBFS access — use **Unity Catalog Volumes** for file storage
-> - Unity Catalog is available (catalog: `main`, schema: `default`)
+> - No DBFS access â€” use **Unity Catalog Volumes** for file storage
+> - Unity Catalog is available (catalog: `ecomm_data_hub`, schema: `ecommerce`)
 
 ---
 
@@ -51,8 +51,8 @@
 
 1. Login to Databricks Free Edition
 2. Click **"Catalog"** in the left sidebar
-3. Navigate to: `main` → `default`
-4. Click **"Create Volume"** → Name it `ecommerce_raw`
+3. Navigate to: `main` â†’ `default`
+4. Click **"Create Volume"** â†’ Name it `ecommerce_raw`
 5. Click on the new `ecommerce_raw` volume
 6. Click **"Upload to this volume"** button
 7. Drag and drop all 9 CSV files
@@ -63,14 +63,14 @@
 Create the volume and verify files via notebook:
 ```python
 # Create volume (run once)
-spark.sql("CREATE VOLUME IF NOT EXISTS main.default.ecommerce_raw")
+spark.sql("CREATE VOLUME IF NOT EXISTS ecomm_data_hub.ecommerce.ecommerce_raw")
 
 # After uploading files via UI, verify:
 import os
-os.listdir("/Volumes/main/default/ecommerce_raw/")
+os.listdir("/Volumes/ecomm_data_hub/ecommerce/ecommerce_raw/")
 ```
 
-> 📍 **Path**: All data files are at `/Volumes/main/default/ecommerce_raw/`
+> ðŸ“ **Path**: All data files are at `/Volumes/ecomm_data_hub/ecommerce/ecommerce_raw/`
 
 ---
 
@@ -85,7 +85,7 @@ os.listdir("/Volumes/main/default/ecommerce_raw/")
 4. Click **"Create Cluster"**
 5. Wait 3-5 minutes for cluster to start (status: "Running")
 
-> 💡 **Tip**: The cluster auto-terminates after 2 hours. Just restart it when needed.
+> ðŸ’¡ **Tip**: The cluster auto-terminates after 2 hours. Just restart it when needed.
 
 ---
 
@@ -94,7 +94,7 @@ os.listdir("/Volumes/main/default/ecommerce_raw/")
 ### Method A: Import from GitHub (Recommended)
 
 1. Click **"Workspace"** in left sidebar
-2. Right-click on your user folder → **"Import"**
+2. Right-click on your user folder â†’ **"Import"**
 3. Select **"URL"**
 4. Paste your GitHub repo URL: `https://github.com/sarmisthashaw/ecommerce-data-platform`
 5. Click **"Import"**
@@ -106,14 +106,14 @@ os.listdir("/Volumes/main/default/ecommerce_raw/")
 2. Create folder structure:
    ```
    /Users/your-email/ecommerce-data-platform/
-   ├── 00_setup/
-   ├── 01_bronze/
-   ├── 02_silver/
-   ├── 03_gold/
-   ├── 04_analytics/
-   └── 05_advanced/
+   â”œâ”€â”€ 00_setup/
+   â”œâ”€â”€ 01_bronze/
+   â”œâ”€â”€ 02_silver/
+   â”œâ”€â”€ 03_gold/
+   â”œâ”€â”€ 04_analytics/
+   â””â”€â”€ 05_advanced/
    ```
-3. Right-click each folder → **"Import"** → Upload `.ipynb` files
+3. Right-click each folder â†’ **"Import"** â†’ Upload `.ipynb` files
 
 ---
 
@@ -128,10 +128,10 @@ os.listdir("/Volumes/main/default/ecommerce_raw/")
 
 ### Setup Git Credentials
 
-1. Click your profile icon (top right) → **"Settings"**
+1. Click your profile icon (top right) â†’ **"Settings"**
 2. Click **"Git Integration"**
 3. Select **"GitHub"**
-4. Enter your **Personal Access Token** (generate from GitHub → Settings → Developer Settings → Personal Access Tokens)
+4. Enter your **Personal Access Token** (generate from GitHub â†’ Settings â†’ Developer Settings â†’ Personal Access Tokens)
 5. Click **"Save"**
 
 ---
@@ -216,7 +216,7 @@ Save screenshots in `screenshots/` folder and reference in README.
 |-------|----------|
 | Cluster won't start | Wait 5 min. CE has limited capacity, try again later |
 | File upload fails | Files too big? Split or compress. Max 2GB per file |
-| `FileNotFoundError` | Check Volume path: `os.listdir("/Volumes/main/default/ecommerce_raw/")` |
+| `FileNotFoundError` | Check Volume path: `os.listdir("/Volumes/ecomm_data_hub/ecommerce/ecommerce_raw/")` |
 | Notebook detached | Re-attach to cluster (dropdown in top-right of notebook) |
 | Cluster terminated | Click "Restart" - auto-terminates after 2hr idle |
 | Import error | Ensure `.ipynb` files are valid Jupyter notebooks |
@@ -227,12 +227,12 @@ Save screenshots in `screenshots/` folder and reference in README.
 
 | Feature | Available? | Notes |
 |---------|-----------|-------|
-| Unity Catalog | ✅ | Default catalog: `main`, schema: `default` |
-| Volumes | ✅ | Use for file storage (replaces DBFS) |
-| Workflows/Jobs | ❌ | Run notebooks manually in sequence |
-| Repos (Git) | ✅ Limited | Use basic Repos or manage Git locally |
-| Delta Lake | ✅ Full | All features available |
-| Structured Streaming | ✅ Limited | Works but no production triggers |
-| DBFS | ❌ | Not available — use Unity Catalog Volumes |
-| SQL Warehouse | ❌ | Use notebook SQL cells |
-| Dashboards | ✅ Basic | Use notebook visualizations |
+| Unity Catalog | âœ… | Default catalog: `ecomm_data_hub`, schema: `ecommerce` |
+| Volumes | âœ… | Use for file storage (replaces DBFS) |
+| Workflows/Jobs | âŒ | Run notebooks manually in sequence |
+| Repos (Git) | âœ… Limited | Use basic Repos or manage Git locally |
+| Delta Lake | âœ… Full | All features available |
+| Structured Streaming | âœ… Limited | Works but no production triggers |
+| DBFS | âŒ | Not available â€” use Unity Catalog Volumes |
+| SQL Warehouse | âŒ | Use notebook SQL cells |
+| Dashboards | âœ… Basic | Use notebook visualizations |
