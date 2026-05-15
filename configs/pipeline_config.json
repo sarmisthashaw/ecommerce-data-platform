@@ -1,0 +1,51 @@
+{
+  "project_name": "ecommerce-data-platform",
+  "environment": "databricks_free_edition",
+  "spark_version": "15.4 LTS",
+  "python_version": "3.11",
+  "delta_lake_version": "3.2",
+  
+  "database_names": {
+    "bronze": "ecommerce_bronze",
+    "silver": "ecommerce_silver",
+    "gold": "ecommerce_gold"
+  },
+
+  "catalog": "main",
+  "schema": "default",
+  "volume": "ecommerce_raw",
+
+  "storage_paths": {
+    "raw_data": "/Volumes/main/default/ecommerce_raw/",
+    "bronze": "/Volumes/main/default/ecommerce_raw/bronze/",
+    "silver": "/Volumes/main/default/ecommerce_raw/silver/",
+    "gold": "/Volumes/main/default/ecommerce_raw/gold/",
+    "checkpoints": "/Volumes/main/default/ecommerce_raw/checkpoints/"
+  },
+
+  "data_sources": {
+    "customers": "olist_customers_dataset.csv",
+    "orders": "olist_orders_dataset.csv",
+    "order_items": "olist_order_items_dataset.csv",
+    "payments": "olist_order_payments_dataset.csv",
+    "reviews": "olist_order_reviews_dataset.csv",
+    "products": "olist_products_dataset.csv",
+    "sellers": "olist_sellers_dataset.csv",
+    "geolocation": "olist_geolocation_dataset.csv",
+    "category_translation": "product_category_name_translation.csv"
+  },
+
+  "partitioning": {
+    "orders": ["order_year", "order_month"],
+    "order_items": ["order_year"],
+    "customers": ["customer_state"]
+  },
+
+  "optimization": {
+    "zorder_columns": {
+      "fact_orders": ["customer_id", "order_date"],
+      "fact_order_items": ["product_id", "seller_id"]
+    },
+    "vacuum_retention_hours": 168
+  }
+}
